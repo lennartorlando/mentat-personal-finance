@@ -9,13 +9,14 @@ date: 2026-07-02
 
 # Product Iterations - Plan
 
-## Implementation status (as of 2026-09-02)
+## Implementation status (as of 2026-12-15)
 
 Recorded here because the unit sections below are written in planning voice and do not otherwise say what has shipped.
 
 - **U1** — delivered and merged in PR #9 (`main` at `bc87c32`). Issue #1 closed.
 - **U2** — delivered and merged in PR #10 (`main` at `f1e1161`, 76 tests green). Issue #2 closed. A second independent implementation existed on `u2-ledger-grok` and was discarded after review. The delivered shape differs from the U2 prediction below: it added `src/personal_finance_agent/private_files.py` and `tests/test_private_files.py`, and did not create `tests/fixtures/`.
-- **U3-U8** — not started.
+- **U3** — delivered and merged in PR #11 (`main` at `874cdba`, 116 tests green). Issue #3 closed. Governed by `docs/plans/2026-09-03-003-feat-csv-import-adapters-plan.md`, which supersedes the U3 section below. A second independent implementation existed on `u3-csv-import-muse` and was discarded after review. Every path in the U3 `Files:` list below exists. Two items are deferred in plan 003: joining a CSV-imported account to its FinTS account, and a profile scaffolding helper.
+- **U4-U8** — not started.
 
 The per-unit `Files:` lists throughout this document are planning-time predictions, not records of what exists. Where a listed path was never created, it is marked inline below.
 
