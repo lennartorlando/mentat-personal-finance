@@ -36,7 +36,7 @@ flowchart TB
 
 ### Problem Frame
 
-Lennart's money sits in at least seven accounts at six institutions: Sparkasse Lüneburg, Sparkasse Uelzen, Volksbank Mittweida, C24 (a private account and a joint account with Jasmin), Vivid Business (Banking Circle) and FYRST (Postbank systems). Checking whether money runs short anywhere means opening about ten apps. Every Monday he matches bank transactions against open invoices from his email by hand, in online banking and Gmail, which takes about 30 minutes. Later he wants an agent to schedule transfers from invoice due dates so he only approves them.
+Lennart's money sits in at least seven accounts at six institutions: Sparkasse Lüneburg, Sparkasse Uelzen, Volksbank Mittweida, C24, Vivid Business and FYRST. At C24 he holds a private account and a joint account with Jasmin. Vivid Business runs on Banking Circle, and FYRST runs on Postbank systems. Checking whether money runs short anywhere means opening about ten apps. Every Monday he matches bank transactions against open invoices from his email by hand, in online banking and Gmail, which takes about 30 minutes. Later he wants an agent to schedule transfers from invoice due dates so he only approves them.
 
 Current LLM agents can do this reconciliation and analysis themselves once they have the data. What they lack is access. Every institution has a different interface, some demand an app approval per connection, history windows differ, and nothing gives an agent the whole picture in one place. Connecting each bank to each agent separately multiplies setup effort, spreads credentials and costs tokens, because agents then load many tool sets and crunch raw data.
 
@@ -50,14 +50,14 @@ The earlier direction assumed weaker models: Mentat's own code would compute tag
 
 ### Key Decisions
 
-- **Mentat is a standalone bank service with its own slim MCP.** (session-settled: user-directed — chosen over a complete "Executor for banking" and over a Mentat app inside Executor: bank credentials stay under Lennart's control, Martin gets data soonest, and Executor can still front Mentat later.) Governs R8, R9, R14.
-- **Agents get a query over stored data plus a few prepared views, not one tool per question.** (session-settled: user-approved — part of the chosen approach: it answers questions nobody anticipated and returns results instead of raw rows, which saves tokens.) Governs R11, R12.
-- **Mentat keeps transactions durably, independent of each bank's history window.** (session-settled: user-approved — Vivid returns only 90 days, and recurring-cost or cash-flow questions need longer history.) Governs R6, R7.
-- **Mentat runs on ludos-mac and is reachable only inside Lennart's Tailscale network.** (session-settled: user-directed — chosen over a rented server, a home Mac exposed through a public tunnel, and deferring the choice: the data stays at home and off the public internet.) Governs R15.
-- **Self-host first, keep a hosted service for other people possible.** (session-settled: user-directed — chosen over self-host only, open-source self-host, and a hosted service from day one.) Governs R16.
-- **This plan covers the data foundation and agent access; the dashboard and payments follow.** (session-settled: user-directed — chosen over dashboard first and over one plan for everything.)
-- **"Kontoauszüge" means agent-searchable transaction history, not official bank PDF statements.** (session-settled: user-directed — chosen over generated and official PDF statements: the agent needs searchable bookings, not bank documents.) Governs R10.
-- **Payments, when they come, keep the bank's own approval.** The agent initiates on request, Mentat forwards it, and Lennart checks and approves in his bank's app, as with a transfer started from DATEV. (session-settled: user-directed — chosen over payments without any manual approval.)
+- **Mentat is a standalone bank service with its own slim MCP.** (session-settled: user-directed, chosen over a complete "Executor for banking" and over a Mentat app inside Executor: bank credentials stay under Lennart's control, Martin gets data soonest, and Executor can still front Mentat later.) Governs R8, R9, R14.
+- **Agents get a query over stored data plus a few prepared views, not one tool per question.** (session-settled: user-approved, part of the chosen approach: it answers questions nobody anticipated and returns results instead of raw rows, which saves tokens.) Governs R11, R12.
+- **Mentat keeps transactions durably, independent of each bank's history window.** (session-settled: user-approved, Vivid returns only 90 days, and recurring-cost or cash-flow questions need longer history.) Governs R6, R7.
+- **Mentat runs on ludos-mac and is reachable only inside Lennart's Tailscale network.** (session-settled: user-directed, chosen over a rented server, a home Mac exposed through a public tunnel, and deferring the choice: the data stays at home and off the public internet.) Governs R15.
+- **Self-host first, keep a hosted service for other people possible.** (session-settled: user-directed, chosen over self-host only, open-source self-host, and a hosted service from day one.) Governs R16.
+- **This plan covers the data foundation and agent access; the dashboard and payments follow.** (session-settled: user-directed, chosen over dashboard first and over one plan for everything.)
+- **"Kontoauszüge" means agent-searchable transaction history, not official bank PDF statements.** (session-settled: user-directed, chosen over generated and official PDF statements: the agent needs searchable bookings, not bank documents.) Governs R10.
+- **Payments, when they come, keep the bank's own approval.** The agent initiates on request, Mentat forwards it, and Lennart checks and approves in his bank's app, as with a transfer started from DATEV. (session-settled: user-directed, chosen over payments without any manual approval.)
 
 ### Requirements
 
